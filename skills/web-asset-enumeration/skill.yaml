@@ -1,0 +1,19 @@
+id: skill.web.asset-enumeration
+name: Web Asset Enumeration
+version: 1.0.0
+description: Enumerate hosts, services and technologies for a web asset.
+
+inputs:
+  - domain
+
+capabilities:
+  - dns.discovery
+  - http.probe
+
+produces:
+  - hosts
+  - services
+  - technologies
+
+safety:
+  requires_authorized_scope: true

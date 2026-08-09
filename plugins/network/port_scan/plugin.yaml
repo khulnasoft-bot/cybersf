@@ -1,0 +1,23 @@
+id: network.port-scan
+name: Port Scanner
+version: 0.1.0
+category: network
+description: Enumerate open TCP ports via an external scanner binary (e.g. nmap).
+
+capabilities:
+  - port.enumeration
+
+runtime:
+  type: process
+  entrypoint: adapter
+
+requires:
+  binaries:
+    - nmap
+
+permissions:
+  network: scoped
+  filesystem: workspace
+
+safety:
+  requires_authorized_scope: true

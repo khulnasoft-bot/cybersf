@@ -1,0 +1,7 @@
+name: web-assessment
+trigger:
+  asset.type: web_application
+
+steps:
+  - capability: dns.discovery
+  - capability: http.probe

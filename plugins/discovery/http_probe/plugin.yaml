@@ -1,0 +1,18 @@
+id: discovery.http-probe
+name: HTTP Probe
+version: 0.1.0
+category: discovery
+description: Probe HTTP(S) endpoints and collect status and server headers.
+
+capabilities:
+  - http.probe
+
+runtime:
+  type: python
+  entrypoint: adapter
+
+permissions:
+  network: scoped
+
+safety:
+  requires_authorized_scope: true

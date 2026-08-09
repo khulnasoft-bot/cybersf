@@ -1,0 +1,23 @@
+# Template plugin - copy this directory to create a new plugin.
+#
+#   cp -r plugins/_template plugins/<category>/<my-plugin>
+#
+# 1. Edit plugin.yaml (id, name, capabilities, runtime).
+# 2. Implement adapter.py.
+# 3. Register it with:  pentest plugin list
+#    The core framework requires ZERO changes.
+id: example.my-plugin
+name: My Plugin
+version: 0.1.0
+category: example
+description: Short description of what this capability provides.
+
+capabilities:
+  - example.capability
+
+runtime:
+  type: python
+  entrypoint: adapter
+
+safety:
+  requires_authorized_scope: true

@@ -1,0 +1,19 @@
+id: discovery.dns-enum
+name: DNS Enumeration
+version: 0.1.0
+category: discovery
+description: Resolve A/AAAA/CNAME records for a domain using the system resolver.
+
+capabilities:
+  - dns.discovery
+  - host.discovery
+
+runtime:
+  type: python
+  entrypoint: adapter
+
+safety:
+  requires_authorized_scope: true
+
+integration:
+  evidence: true

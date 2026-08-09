@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cybersf.dev/schemas/plugin.schema.json",
+  "title": "PluginManifest",
+  "type": "object",
+  "required": ["id", "name", "version", "capabilities"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$"},
+    "name": {"type": "string"},
+    "version": {"type": "string"},
+    "category": {"type": "string"},
+    "description": {"type": "string"},
+    "capabilities": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "type": {"enum": ["python", "process", "container", "http", "wasm"]},
+        "entrypoint": {"type": "string"}
+      },
+      "required": ["type"]
+    },
+    "requires": {
+      "type": "object",
+      "properties": {
+        "binaries": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "properties": {
+        "network": {"type": "string"},
+        "filesystem": {"type": "string"}
+      }
+    },
+    "safety": {
+      "type": "object",
+      "properties": {
+        "requires_authorized_scope": {"type": "boolean"}
+      }
+    },
+    "integration": {
+      "type": "object",
+      "properties": {
+        "evidence": {"type": "boolean"},
+        "knowledge_graph": {"type": "boolean"}
+      }
+    }
+  }
+}
